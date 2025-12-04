@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idris Shop Dz</title>
+    <link rel="icon" href="https://cdn-icons-png.freepik.com/512/11058/11058230.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-store"></i>
+                    <h1 id="site-title">Idris Shop Dz</h1>
+                </div>
+                <div class="contact-header">
+                    <p><i class="fas fa-phone"></i> للاستفسار: <span style="direction: ltr;" id="contact-phone">0555 08 75 09</span></p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <!-- قسم المنتج -->
+        <section class="product-section">
+            <!-- معرض الصور مع خاصية السحب -->
+            <div class="product-gallery">
+                <div class="main-image-container">
+                    <div class="image-nav prev"><i class="fas fa-chevron-right"></i></div>
+                    <img id="main-image" src="" alt="صورة المنتج" loading="eager">
+                    <div class="image-nav next"><i class="fas fa-chevron-left"></i></div>
+                    <div class="image-indicator">
+                        <span id="current-image">1</span> / <span id="total-images">3</span>
+                    </div>
+                </div>
+                
+                <!-- الصور المصغرة -->
+                <div class="thumbnails" id="thumbnails-container">
+                    <!-- الصور المصغرة تأتي من data.js -->
+                </div>
+            </div>
+
+            <!-- معلومات المنتج -->
+            <div class="product-details">
+                <h2 id="product-name">اسم المنتج</h2>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>(4.5)</span>
+                </div>
+                
+                <div class="price-section">
+                    <span class="price-label">السعر:</span>
+                    <div class="price" id="product-price">0 دج</div>
+                </div>
+                
+                <div class="product-description">
+                    <h3>وصف المنتج</h3>
+                    <p id="product-description-text">وصف المنتج يأتي هنا...</p>
+                </div>
+                
+                <!-- خيارات المنتج -->
+                <div class="product-options">
+                    <!-- الألوان -->
+                    <div class="option-group">
+                        <h4>اختر الألوان <span class="multi-select-info">(يمكن اختيار أكثر من لون)</span></h4>
+                        <div class="options multi-select" id="colors-container">
+                            <!-- تأتي من data.js -->
+                        </div>
+                    </div>
+                    
+                    <!-- المقاسات -->
+                    <div class="option-group">
+                        <h4>اختر المقاسات <span class="multi-select-info">(يمكن اختيار أكثر من مقاس)</span></h4>
+                        <div class="options multi-select" id="sizes-container">
+                            <!-- تأتي من data.js -->
+                        </div>
+                    </div>
+                    
+                    <!-- الكمية -->
+                    <div class="option-group quantity-group">
+                        <h4>الكمية</h4>
+                        <div class="quantity-control">
+                            <button class="quantity-btn minus" type="button">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" id="quantity-input" name="quantity" value="1" min="1" max="99">
+                            <button class="quantity-btn plus" type="button">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="stock-info">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="stock-status">متوفر في المخزون</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- نموذج الطلب -->
+        <section class="order-section">
+            <h2><i class="fas fa-shopping-cart"></i> إكمال الطلب</h2>
+            
+            <form id="order-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="full-name"><i class="fas fa-user"></i> الاسم الكامل:</label>
+                        <input type="text" id="full-name" name="name" required placeholder="اكتب اسمك الكامل">
+                        <div class="form-error" id="name-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> رقم الهاتف:</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="مثال: 0550123456" pattern="[0-9]{10}">
+                        <div class="form-error" id="phone-error"></div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="wilaya"><i class="fas fa-map-marker-alt"></i> الولاية:</label>
+                        <select id="wilaya-select" name="wilaya" required>
+                            <option value="">اختر ولايتك</option>
+                        </select>
+                        <div class="form-error" id="wilaya-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="baladiya"><i class="fas fa-map-pin"></i> البلدية:</label>
+                        <select id="baladiya-select" name="baladiya" required disabled>
+                            <option value="">اختر الولاية أولاً</option>
+                        </select>
+                        <div class="form-error" id="baladiya-error"></div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="address"><i class="fas fa-home"></i> العنوان التفصيلي:</label>
+                        <input type="text" id="address" name="address" required placeholder="الشارع، الحي، رقم المنزل">
+                        <div class="form-error" id="address-error"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes"><i class="fas fa-edit"></i> ملاحظات إضافية:</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="ملاحظات حول الطلب (اختياري)..."></textarea>
+                </div>
+                
+                <!-- طريقة الاستلام -->
+                <div class="delivery-method">
+                    <h4><i class="fas fa-shipping-fast"></i> طريقة الاستلام</h4>
+                    <div class="options">
+                        <div class="option selected" data-value="delivery">
+                            <i class="fas fa-truck"></i>
+                            <span>توصيل للمنزل</span>
+                        </div>
+                        <div class="option" data-value="pickup">
+                            <i class="fas fa-store"></i>
+                            <span>استلام من المتجر</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ملخص الطلب -->
+                <div class="order-summary">
+                    <h3><i class="fas fa-file-invoice"></i> ملخص الطلب</h3>
+                    <div class="summary-item">
+                        <span>المنتج:</span>
+                        <span id="summary-product-name">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>الألوان المختارة:</span>
+                        <span id="summary-colors">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>المقاسات المختارة:</span>
+                        <span id="summary-sizes">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>الكمية:</span>
+                        <span id="summary-quantity">1</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>طريقة الاستلام:</span>
+                        <span id="summary-delivery">توصيل للمنزل</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>المبلغ الإجمالي:</span>
+                        <span id="summary-total">0 دج</span>
+                    </div>
+                </div>
+                
+                <!-- أزرار الإرسال -->
+                <div class="form-buttons">
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> تأكيد الطلب
+                    </button>
+                    <div class="payment-info">
+                        <i class="fas fa-info-circle"></i>
+                        <span>الدفع عند الاستلام متاح لجميع الولايات</span>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-store"></i> Idris Shop Dz</h3>
+                    <p>متجر إلكتروني متخصص في بيع المنتجات المميزة في الجزائر</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-headset"></i> تواصل معنا</h3>
+                    <p><i class="fas fa-phone"></i> الهاتف: <span id="footer-phone">0555 08 75 09</span></p>
+                    <p><i class="fas fa-clock"></i> أوقات العمل: 9:00 ص - 10:00 م</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-shipping-fast"></i> التوصيل</h3>
+                    <p>التوصيل لجميع ولايات الجزائر</p>
+                    <p>مدة التوصيل: 2-5 أيام عمل</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2024 Idris Shop Dz. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ملفات الجافاسكريبت -->
+    <script src="data.js"></script>
+    <script src="wilaya.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
